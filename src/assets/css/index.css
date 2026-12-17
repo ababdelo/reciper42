@@ -1,0 +1,8 @@
+/* import fonts */
+@import url('./fonts.css');
+
+/* import theme & color pallete */
+@import url('./theme.css');
+
+/* import Base & Rest Styles */
+@import url('./base.css');
