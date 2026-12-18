@@ -1,5 +1,7 @@
 
 import { useState, useEffect } from 'react'
+import axios from "axios"
+
 import { RiHeartFill, RiStarFill, RiTimeLine } from "@remixicon/react"
 
 import Button from '../ui/Button'
@@ -13,19 +15,15 @@ export default function RecipeList() {
 
         const fetchData = async () => {
             try {
-                const res = await fetch(URL);
-                if (!res.ok){
-                    throw new Error("Error: Failed to fetch Data");
-                }
-                const data = await res.json();
-                setRecipes(data.recipes);
+                const res = await axios.get(URL);
+                setRecipes(res.data.recipes);
             } catch (error) {
                 console.log(error.msg);
             }
         }
-
         fetchData();
     }, []);
+
     return (
         <div className='recipesList'>
             {recipes.map(recipe => {
@@ -39,20 +37,28 @@ export default function RecipeList() {
                             <img src={recipe.image} alt={`${recipe.name} image`} className='recipeImg' />
                         </div>
                         <div className="card-body">
-                            <div>
-                                <span>{recipe.mealType}</span>
-                                <span className='rating'><RiStarFill /> {recipe.rating} ({recipe.reviewCount} review{recipe.reviewCount > 1 ? 's' : ''})</span>
+                            <div className="card-meta">
+                                <span className="meal-type">{recipe.mealType.join(', ')}</span>
+                                <span className="rating">
+                                    <RiStarFill className="icon" />
+                                    <span>{recipe.rating}</span>
+                                    <span className="review-count">
+                                        ({recipe.reviewCount} review{recipe.reviewCount !== 1 ? 's' : ''})
+                                    </span>
+                                </span>
                             </div>
-                                <h2>{recipe.name}</h2>
+                            <h2>{recipe.name}</h2>
                             <Separator />
-                            <div>
-                                <span>
-                                    <RiTimeLine />
+                            <div className="card-info">
+                                <span className="prep-time">
+                                    <RiTimeLine className="icon" />
                                     {recipe.prepTimeMinutes} min
                                 </span>
-                                <span className={`difficulty ${recipe.difficulty}`}>{recipe.difficulty}</span>
+                                <span className={`difficulty ${recipe.difficulty.toLowerCase()}`}>
+                                    {recipe.difficulty}
+                                </span>
                             </div>
-                            <Button cls='details' type="button">See Details</Button>
+                            <Button cls="details" type="button">See Details</Button>
                         </div>
                     </div>
                 )
