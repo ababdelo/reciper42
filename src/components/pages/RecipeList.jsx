@@ -1,27 +1,35 @@
 
 import { useState, useEffect } from 'react'
-import axios from "axios"
 
 import { RiHeartFill, RiStarFill, RiTimeLine } from "@remixicon/react"
 
 import Button from '../ui/Button'
 import Separator from '../ui/Separator';
 
+import { fetchRecipes } from "../../api/get.js"
+
 export default function RecipeList() {
     const [recipes, setRecipes] = useState([]);
 
     useEffect(() => {
-        const URL = 'https://dummyjson.com/recipes';
+        let ignore = false;
 
-        const fetchData = async () => {
+        async function loadRecipes() {
             try {
-                const res = await axios.get(URL);
-                setRecipes(res.data.recipes);
+                const recipes = await fetchRecipes();
+                if (!ignore) {
+                    setRecipes(recipes);
+                }
             } catch (error) {
-                console.log(error.msg);
+                console.error("Failed to fetch recipes:", error);
             }
         }
-        fetchData();
+
+        loadRecipes();
+
+        return () => {
+            ignore = true;
+        };
     }, []);
 
     return (
