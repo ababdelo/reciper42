@@ -3,3 +3,9 @@
     src: url('../fonts/Baloo_Bhaijaan_2/BalooBhaijaan2-VariableFont_wght.ttf');
     font-weight: 400 800;
 }
+
+@font-face {
+    font-family: 'Gugi';
+    src: url('../fonts/Gugi/Gugi-Regular.ttf');
+    font-weight: 400 800;
+}
