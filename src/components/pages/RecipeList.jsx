@@ -1,76 +1,55 @@
 
 import { useState, useEffect } from 'react'
 
-import { RiHeartFill, RiStarFill, RiTimeLine } from "@remixicon/react"
+import RecipeCard from '../ui/RecipeCard'
+import SkeletonLoader from '../ui/SkeletonLoader'
 
-import Button from '../ui/Button'
-import Separator from '../ui/Separator';
-
-import { fetchRecipes } from "../../api/get.js"
+import { fetchAllRecipes } from "../../api/recipes";
 
 export default function RecipeList() {
     const [recipes, setRecipes] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        let ignore = false;
+        let isCancelled = false;
 
-        async function loadRecipes() {
+        const loadRecipes = async () => {
             try {
-                const recipes = await fetchRecipes();
-                if (!ignore) {
-                    setRecipes(recipes);
+                const loadedRecipes = await fetchAllRecipes();
+                if (!isCancelled) {
+                    setRecipes(loadedRecipes);
                 }
             } catch (error) {
-                console.error("Failed to fetch recipes:", error);
+                if (!isCancelled && error?.code !== "ERR_CANCELED") {
+                    console.error("Failed to fetch recipes:", error);
+                    setError("Unable to load recipes. Please try again.");
+                }
+            } finally {
+                if (!isCancelled) {
+                    setIsLoading(false);
+                }
             }
-        }
+        };
 
         loadRecipes();
 
         return () => {
-            ignore = true;
+            isCancelled = true;
         };
     }, []);
 
     return (
-        <div className='recipesList'>
-            {recipes.map(recipe => {
-                return (
-                    <div className="recipeCard" key={recipe.id}>
-                        <div className="card-header">
-                            <span className='cuisine'>{recipe.cuisine}</span>
-                            <Button cls="favorite" type="button">
-                                <RiHeartFill className='icon' />
-                            </Button>
-                            <img src={recipe.image} alt={`${recipe.name} image`} className='recipeImg' />
-                        </div>
-                        <div className="card-body">
-                            <div className="card-meta">
-                                <span className="meal-type">{recipe.mealType.join(', ')}</span>
-                                <span className="rating">
-                                    <RiStarFill className="icon" />
-                                    <span>{recipe.rating}</span>
-                                    <span className="review-count">
-                                        ({recipe.reviewCount} review{recipe.reviewCount !== 1 ? 's' : ''})
-                                    </span>
-                                </span>
-                            </div>
-                            <h2>{recipe.name}</h2>
-                            <Separator />
-                            <div className="card-info">
-                                <span className="prep-time">
-                                    <RiTimeLine className="icon" />
-                                    {recipe.prepTimeMinutes} min
-                                </span>
-                                <span className={`difficulty ${recipe.difficulty.toLowerCase()}`}>
-                                    {recipe.difficulty}
-                                </span>
-                            </div>
-                            <Button cls="details" type="button">See Details</Button>
-                        </div>
-                    </div>
-                )
-            })}
-        </div>
-    )
+        <main className="recipesList">
+            {isLoading && <SkeletonLoader />}
+            {error && <p>Error: {error}</p>}
+            {recipes.length === 0 && !isLoading && !error && <p>No recipes found.</p>}
+            {recipes.map(recipe => (
+                <RecipeCard
+                    key={recipe.id}
+                    recipe={recipe}
+                />
+            ))}
+        </main>
+    );
 }
