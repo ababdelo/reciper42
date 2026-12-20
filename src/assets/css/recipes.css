@@ -1,0 +1,215 @@
+.recipesList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.recipeCard {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.recipeCard:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    position: relative;
+    flex: 0 0 190px;
+    width: 100%;
+    min-height: 0;
+}
+
+.card-header img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-header .cuisine,
+.card-header .btn-favorite {
+    position: absolute;
+    top: 12px;
+    z-index: 1;
+}
+
+.card-header .cuisine {
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--text-primary) 82%, transparent);
+    color: var(--bg-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.card-header .btn-favorite {
+    right: 12px;
+    display: flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface-primary) 88%, transparent);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.card-header .btn-favorite:hover {
+    color: var(--brand-primary);
+}
+
+.card-header .btn-favorite .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 15px 15px;
+}
+
+.card-meta,
+.card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.meal-type {
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rating {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.rating .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--brand-primary);
+}
+
+.review-count {
+    color: var(--text-muted);
+}
+
+.card-body h2 {
+    display: -webkit-box;
+    min-height: 1.25em;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-family: 'Gugi';
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.separator {
+    width: 100%;
+    height: 1px;
+    flex: 0 0 1px;
+    background: var(--border-primary);
+}
+
+.prep-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.prep-time .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.difficulty {
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.difficulty.easy {
+    background: var(--lime-100);
+    color: var(--lime-900);
+}
+
+.difficulty.medium {
+    background: var(--yellow-100);
+    color: var(--yellow-900);
+}
+
+.difficulty.hard {
+    background: var(--olive-100);
+    color: var(--olive-900);
+}
+
+[data-theme="dark"] .difficulty.easy {
+    background: var(--lime-900);
+    color: var(--lime-100);
+}
+
+[data-theme="dark"] .difficulty.medium {
+    background: var(--yellow-900);
+    color: var(--yellow-100);
+}
+
+[data-theme="dark"] .difficulty.hard {
+    background: var(--olive-900);
+    color: var(--olive-100);
+}
+
+.btn-details {
+    width: 100%;
+    min-height: 36px;
+    margin-top: auto;
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    background: var(--surface-secondary);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-details:hover {
+    background-color: var(--brand-primary);
+    color: white;
+}

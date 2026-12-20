@@ -6,3 +6,6 @@
 
 /* import Base & Rest Styles */
 @import url('./base.css');
+
+/* import recipes Style */
+@import url('./recipes.css');

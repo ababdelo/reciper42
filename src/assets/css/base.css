@@ -7,11 +7,16 @@
 
 body {
     width: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
 }
 
 #root{
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+}
+
+button{
+    background-color: transparent;
+    outline: none;
+    border: none;
 }
