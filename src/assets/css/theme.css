@@ -35,6 +35,18 @@
     --yellow-800: #806018;
     --yellow-900: #574112;
 
+    /* Difficulty: Red */
+    --red-50: #FEF2F2;
+    --red-100: #FEE2E2;
+    --red-200: #FECACA;
+    --red-300: #FCA5A5;
+    --red-400: #F87171;
+    --red-500: #EF4444;
+    --red-600: #DC2626;
+    --red-700: #B91C1C;
+    --red-800: #991B1B;
+    --red-900: #7F1D1D;
+
     /* Neutral: Green-tinted */
     --neutral-50: #FAFAFA;
     --neutral-100: #F4F4F4;
@@ -54,7 +66,7 @@
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
     --shadow-logo: 0 2px 4px rgba(0, 0, 0, 0.15);
-    
+
     /* Border Radii */
     --radius-sm: 4px;
     --radius-md: 6px;
