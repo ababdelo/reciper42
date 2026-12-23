@@ -18,11 +18,20 @@ body {
 }
 
 #root {
+    display: flex;
+    width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
 }
 
 button {
     background-color: transparent;
     outline: none;
     border: none;
+}
+
+.app-main {
+    flex: 1;
+    min-width: 0;
 }
