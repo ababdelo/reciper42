@@ -120,7 +120,7 @@
 .rating .icon {
     width: 16px;
     height: 16px;
-    color: var(--brand-primary);
+    color: var(--yellow-500);
 }
 
 .review-count {
