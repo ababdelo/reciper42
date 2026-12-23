@@ -72,7 +72,7 @@ export default function RecipeCard({ recipe }) {
                     </span>
                 </div>
 
-                <Button onClick={() => { navigate(`/recipe/${id}`) }} cls="details" type="button">See Details</Button>
+                <Button onClick={() => { navigate(`/recipes/${id}`) }} cls="details" type="button">See Details</Button>
             </div>
         </div>
     );

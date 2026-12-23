@@ -5,21 +5,33 @@
     font-family: 'Baloo Bhaijaan 2', sans-serif;
 }
 
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
 body {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    min-height: 100vh;
+    margin: 0;
     background-color: var(--bg-primary);
     color: var(--text-primary);
 }
 
-#root{
-    height: 100%;
+#root {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
 }
 
-button{
+button {
     background-color: transparent;
     outline: none;
     border: none;
+}
+
+.app-main {
+    flex: 1;
+    min-width: 0;
 }
