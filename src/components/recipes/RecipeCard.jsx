@@ -6,8 +6,8 @@ import {
     RiTimeLine
 } from "@remixicon/react";
 
-import Button from "./Button";
-import Separator from "./Separator";
+import Button from "../common/Button";
+import Separator from "../common/Separator";
 
 export default function RecipeCard({ recipe }) {
     const navigate = useNavigate();
