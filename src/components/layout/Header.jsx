@@ -1,6 +1,6 @@
 
 import { NavLink } from "react-router-dom"
-import Button from "../ui/Button"
+import Button from "../common/Button"
 
 import logoImg from "../../assets/images/reciper.svg"
 import { RiHome9Fill, RiRestaurant2Fill, RiPokerHeartsFill, RiSunFill } from "@remixicon/react"

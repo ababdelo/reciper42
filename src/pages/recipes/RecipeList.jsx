@@ -2,8 +2,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { RiArrowUpLine } from "@remixicon/react"
 
-import RecipeCard from '../ui/RecipeCard'
-import SkeletonLoader from '../ui/SkeletonLoader'
+import RecipeCard from '../../components/recipes/RecipeCard'
+import SkeletonLoader from '../../components/recipes/SkeletonLoader'
 import { fetchAllRecipes } from "../../api/recipes"
 
 export default function RecipeList() {
@@ -64,7 +64,7 @@ export default function RecipeList() {
 
     return (
         <>
-            <main className="recipesList" ref={recipesListRef}>
+            <div className="recipesList" ref={recipesListRef}>
                 {isLoading && <SkeletonLoader />}
                 {error && <p>Error: {error}</p>}
                 {recipes.length === 0 && !isLoading && !error && (
@@ -74,7 +74,7 @@ export default function RecipeList() {
                 {recipes.map(recipe => (
                     <RecipeCard key={recipe.id} recipe={recipe} />
                 ))}
-            </main>
+            </div>
 
             {showScrollTop && (
                 <button

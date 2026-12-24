@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 
-export default function Recipes() {
+export default function RecipesLayout() {
   return (
     <Outlet />
   )
