@@ -16,3 +16,6 @@
 
 /* import skeleton styles */
 @import url('./skeleton.css');
+
+@import url('./pageHeader.css');
+@import url('./filters.css');

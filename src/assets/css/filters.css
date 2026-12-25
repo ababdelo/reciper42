@@ -1,0 +1,73 @@
+.recipeFilters {
+    display: flex;
+    min-height: 88px;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border-top: 1px solid var(--border-primary);
+    background-color: var(--bg-primary);
+}
+
+.recipeResultsCount {
+    padding: 0 20px 14px;
+    background-color: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.recipeResultsCount strong {
+    color: var(--brand-primary);
+}
+
+.filterField {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.filterField select {
+    min-width: 134px;
+    min-height: 36px;
+    padding: 0 30px 0 12px;
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.filterField select:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .recipeFilters {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .recipeFilters {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .filterField {
+        justify-content: space-between;
+    }
+
+    .filterField select {
+        width: min(65%, 220px);
+    }
+}
