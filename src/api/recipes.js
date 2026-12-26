@@ -3,8 +3,8 @@ import axios from "axios";
 
 const RECIPES_URL = "https://dummyjson.com/recipes";
 
-export async function fetchAllRecipes() {
-    const response = await axios.get(RECIPES_URL);
+export async function fetchAllRecipes(signal) {
+    const response = await axios.get(RECIPES_URL, { params: { limit: 0 }, signal });
     return response.data.recipes;
 }
 
@@ -14,7 +14,7 @@ export async function fetchRecipeById(id) {
 }
 
 export async function createRecipe(recipe) {
-    const response = await axios.post(RECIPES_URL, recipe);
+    const response = await axios.post(`${RECIPES_URL}/add`, recipe);
     return response.data;
 }
 
