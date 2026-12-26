@@ -31,3 +31,6 @@ dist-ssr
 
 # Ignore Documentation files
 docs
+
+# Ignore backup files
+.backup/*
